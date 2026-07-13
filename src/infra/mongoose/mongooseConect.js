@@ -1,24 +1,22 @@
 const mongoose = require('mongoose');
-const { MongoMemoryServer } = require('mongodb-memory-server');
 
-let mongod;
+let connected = false;
 
 async function connectDB() {
+  if (connected) {
+    return;
+  }
+
   try {
-    if (!mongod) {
-      mongod = await MongoMemoryServer.create();
-    }
+    await mongoose.connect(process.env.MONGO_URI);
 
-    const mongoUri = mongod.getUri();
+    connected = true;
 
-    if (mongoose.connection.readyState === 0) {
-      await mongoose.connect(mongoUri);
-    }
-
-    console.log('Conectado ao MongoDB em memória');
+    console.log('MongoDB conectado');
   } catch (error) {
-    console.error('Erro ao conectar ao MongoDB:', error);
+    console.error('Erro ao conectar MongoDB:', error);
     throw error;
   }
 }
+
 module.exports = connectDB;
