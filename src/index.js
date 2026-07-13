@@ -1,3 +1,10 @@
+const dns = require('dns');
+
+dns.setServers([
+  '8.8.8.8',
+  '1.1.1.1'
+]);
+
 const Express = require('express')
 const publicRoutes = require('./publicRoutes')
 const routes = require('./routes')
